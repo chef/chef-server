@@ -259,7 +259,7 @@ update_cookbook_version_checksums_with_missing_checksums() ->
     ExistingVersion = itest_cookbook_util:make_cookbook_version(<<"update_version_05">>, 5, Cookbook),
     MissingChecksum = chef_test_suite_helper:make_id(<<"5missing1">>),
     ExistingChecksums = [ chef_test_suite_helper:make_id(<<"5checksum2">>), chef_test_suite_helper:make_id(<<"5checksum1">>), chef_test_suite_helper:make_id(<<"5checksums6">>) ],
-    UpdatedChecksums = [ chef_test_suite_helper:make_id(<<"5checksums2">>), MissingChecksum ],
+    UpdatedChecksums = [ chef_test_suite_helper:make_id(<<"5checksum2">>), MissingChecksum ],
 
     UpdatedVersion = ExistingVersion#chef_cookbook_version{ meta_long_desc = <<"Updated Description">>, checksums = UpdatedChecksums },
 
