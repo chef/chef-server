@@ -1,3 +1,4 @@
+{"1.2.0",
 [{<<"base16">>,
   {git,"https://github.com/goj/base16",
        {ref,"f78918e7b593fbdc35ec9bcc349aa50f47f45a8b"}},
@@ -173,4 +174,4 @@
  {<<"webmachine">>,
   {git,"https://github.com/chef/webmachine",
        {ref,"8e3141994826a731d8d68ceaac45e80a7ff9f7fa"}},
-  1}].
+  1}]}.
