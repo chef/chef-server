@@ -64,7 +64,7 @@
   1},
  {<<"sqerl">>,
   {git,"https://github.com/chef/sqerl",
-       {branch,"CHEF-37251/lbaker"}},
+       {ref,"7eb4e89b11c5999c2fe746a99262e6d58dc67437"}},
   0},
  {<<"stats_hero">>,
   {git,"https://github.com/chef/stats_hero",

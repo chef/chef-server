@@ -65,6 +65,21 @@
                         {encryption,none}]).
 
 
+ldap_string_test_() ->
+    [{"converts binary credentials to LDAP string lists",
+      fun() ->
+              ?assertEqual("password", oc_chef_wm_authn_ldap:ldap_string(<<"password">>))
+      end},
+     {"preserves string list credentials",
+      fun() ->
+              ?assertEqual("password", oc_chef_wm_authn_ldap:ldap_string("password"))
+      end},
+     {"preserves non-ASCII credential bytes",
+      fun() ->
+              ?assertEqual([195, 169], oc_chef_wm_authn_ldap:ldap_string(<<195, 169>>))
+      end}
+    ].
+
 value_of_test_() ->
     Data = [{"key1", ["a_value"]}, {"key2", ["first", "second"]}],
     [{"returns a scalar (binary) value for the given key in a proplist where the values are arrays",

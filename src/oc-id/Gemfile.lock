@@ -780,7 +780,7 @@ DEPENDENCIES
   pg (>= 0.18, < 1.6)
   pry-byebug
   public_suffix (< 7.0)
-  rack (>= 3.2.6)
+  rack (>= 3.2.5)
   rails (= 7.2.3.2)
   rails-controller-testing
   rb-readline (~> 0.5.2)

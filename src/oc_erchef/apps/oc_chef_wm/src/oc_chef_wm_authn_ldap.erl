@@ -49,9 +49,12 @@ auth_method_for_config(_Other) ->
 %% with credentials provided. Note that it connects to the LDAP server at time of request
 %% and does not maintain an open connection. This is the same method used previously
 %% by opscode-account and is something we might wish to revisit.
--spec authenticate(binary(), string()) -> {binary(), ejson_term()} |
+-spec authenticate(binary(), binary() | string()) -> {binary(), ejson_term()} |
                                           {error, connection} |
                                           {error, unauthorized}.
+authenticate(User, Password) when Password == <<>>; Password == [] ->
+    lager:info("ldap authentication failed for ~p: empty password", [User]),
+    {error, unauthorized};
 authenticate(User, Password) ->
     Config = envy:get(oc_chef_wm, ldap, list),
     Host = proplists:get_value(host, Config),
@@ -61,20 +64,29 @@ authenticate(User, Password) ->
     Options = [{port, Port}, {timeout, Timeout}],
     Encryption = proplists:get_value(encryption, Config),
     Options2 = maybe_ssl_options(Encryption, Options),
-    Connection = eldap:open([Host], Options2),
+    Options3 = case proplists:get_value(bind_dn, Config) of
+                   "" -> [{anon_auth, true} | Options2];
+                   _ -> Options2
+               end,
+    Connection = eldap:open([Host], Options3),
 
     % There are several possible failure paths that will get logged but then
     % fail internally on badmatch.  Current expectation is that all of these
     % be treated as a connection failure.
     Result = try
         {ok, Session} = maybe_encrypt_session(Encryption, Connection, Timeout),
-        find_and_authenticate_user(Session, User, Password, Config)
+        find_and_authenticate_user(Session, User, ldap_string(Password), Config)
     catch
         _Module:_Reason ->
            {error, connection}
     end,
     close(Connection),
     Result.
+
+ldap_string(Value) when is_binary(Value) ->
+    binary_to_list(Value);
+ldap_string(Value) when is_list(Value) ->
+    Value.
 
 maybe_ssl_options(simple_tls, Options) ->
     Options ++ [{ssl, true}, {sslopts, [{verify, verify_none}]}];
@@ -85,7 +97,7 @@ maybe_ssl_options(_, Options) ->
 find_and_authenticate_user(Session, User, Password, Config) ->
     BindDN = proplists:get_value(bind_dn, Config),
     BindPass = case chef_secrets:get(<<"ldap">>, <<"bind_password">>) of
-                   {ok, Pass} -> Pass;
+                   {ok, Pass} -> ldap_string(Pass);
                    {error, not_found} -> undefined
                end,
     BaseDN = proplists:get_value(base_dn, Config),
@@ -102,13 +114,7 @@ find_and_authenticate_user(Session, User, Password, Config) ->
     % Auth so we can search for the user
     ok = case {BindDN, BindPass} of
              {"", undefined} ->
-                 % This is a workaround for an upstream eldap bug.
-                 % eldap does not correctly process the anon_auth configuration,
-                 % however, passing anon for both the BindDN and BindPass bypasses.
-                 %
-                 % TODO: Remove once a fix is accepted upstream and we can upgrade our
-                 % erlang version to pull in the fix.
-                 bind(Session, anon, anon);
+                 bind(Session, "", "");
              _ ->
                  bind(Session, BindDN, BindPass)
          end,
@@ -139,6 +145,12 @@ search_result({error, Reason}) ->
     lager:error("LDAP search failed unexpectedly: ~p", [Reason]),
     error.
 
+bind(_Session, BindDN, undefined) ->
+    lager:error("Could not bind as ~p: LDAP bind_password is not configured", [BindDN]),
+    {error, missing_bind_password};
+bind(_Session, "", BindPassword) when BindPassword /= "" ->
+    lager:error("Could not bind: LDAP bind_dn is empty but bind_password is configured"),
+    {error, anonymous_auth};
 bind(Session, BindDN, BindPassword) ->
     case eldap:simple_bind(Session, BindDN, BindPassword) of
         ok -> ok;
