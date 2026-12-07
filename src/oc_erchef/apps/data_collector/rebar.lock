@@ -19,5 +19,5 @@
   0},
  {<<"pooler">>,
   {git,"https://github.com/chef/pooler",
-       {branch,"CHEF-37251/lbaker"}},
+       {branch,"CHEF-11677/CHEF-12498/lbaker"}},
   0}].
