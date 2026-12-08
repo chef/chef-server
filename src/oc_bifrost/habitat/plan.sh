@@ -68,10 +68,11 @@ do_prepare() {
 
   git config --global http.sslCAInfo "$ca_bundle"
 
-  export REBAR_GLOBAL_CONFIG_DIR="$HAB_CACHE_SRC_PATH/$pkg_dirname/.rebar3"
-  mkdir -p "$REBAR_GLOBAL_CONFIG_DIR"
+  # Rebar3's TLS loader reads the home config directly, ignoring REBAR_GLOBAL_CONFIG_DIR.
+  local rebar_config_dir="$HOME/.config/rebar3"
+  mkdir -p "$rebar_config_dir"
   printf '{ssl_cacerts_path, "%s"}.\n' "$ca_bundle" \
-    > "$REBAR_GLOBAL_CONFIG_DIR/rebar.config"
+    > "$rebar_config_dir/rebar.config"
   build_line "Configured Rebar3 CA certificate bundle: $ca_bundle"
 }
 
