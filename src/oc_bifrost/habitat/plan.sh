@@ -59,8 +59,6 @@ do_prepare() {
   build_line "RELX_OUTPUT_DIR=$pkg_prefix"
   export RELX_OUTPUT_DIR=$pkg_prefix
 
-  export DEBUG=1
-
   local ca_bundle="$(pkg_path_for core/cacerts)/ssl/certs/cacert.pem"
   if [[ ! -r "$ca_bundle" ]]; then
     exit_with "Cannot read CA certificate bundle: $ca_bundle" 1
