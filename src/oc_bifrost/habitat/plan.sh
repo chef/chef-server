@@ -4,7 +4,7 @@ pkg_origin=chef
 pkg_license=('Apache-2.0')
 pkg_maintainer="The Chef Server Maintainers <support@chef.io>"
 pkg_deps=(
-  core/erlang26
+  core/erlang29
   core/cacerts
   core/coreutils
   core/curl
@@ -59,8 +59,19 @@ do_prepare() {
   build_line "RELX_OUTPUT_DIR=$pkg_prefix"
   export RELX_OUTPUT_DIR=$pkg_prefix
 
-  git config --global http.sslCAInfo \
-    "$(pkg_path_for core/cacerts)"/ssl/certs/cacert.pem
+  local ca_bundle="$(pkg_path_for core/cacerts)/ssl/certs/cacert.pem"
+  if [[ ! -r "$ca_bundle" ]]; then
+    exit_with "Cannot read CA certificate bundle: $ca_bundle" 1
+  fi
+
+  git config --global http.sslCAInfo "$ca_bundle"
+
+  # Rebar3's TLS loader reads the home config directly, ignoring REBAR_GLOBAL_CONFIG_DIR.
+  local rebar_config_dir="$HOME/.config/rebar3"
+  mkdir -p "$rebar_config_dir"
+  printf '{ssl_cacerts_path, "%s"}.\n' "$ca_bundle" \
+    > "$rebar_config_dir/rebar.config"
+  build_line "Configured Rebar3 CA certificate bundle: $ca_bundle"
 }
 
 
