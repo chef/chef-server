@@ -1,16 +1,17 @@
 # Chef Server Changelog
 <!-- usage documentation: http://expeditor-docs.es.chef.io/configuration/changelog/ -->
-<!-- latest_release 15.10.132 -->
-## [15.10.132](https://github.com/chef/chef-server/tree/15.10.132) (2026-12-04)
+<!-- latest_release 15.10.133 -->
+## [15.10.133](https://github.com/chef/chef-server/tree/15.10.133) (2026-12-08)
 
 #### Merged Pull Requests
-- CHEF-45477 Update to nodejs with patch for CVEs [#4264](https://github.com/chef/chef-server/pull/4264) ([vkarve-chef](https://github.com/vkarve-chef))
+- CHEF-37251: Update Erlang/OTP 26.2.5.21 -&gt; 29.1.2 [#4252](https://github.com/chef/chef-server/pull/4252) ([lbakerchef](https://github.com/lbakerchef))
 <!-- latest_release -->
 
 <!-- release_rollup since=15.10.125 -->
 ### Changes since 15.10.125 release
 
 #### Merged Pull Requests
+- CHEF-37251: Update Erlang/OTP 26.2.5.21 -&gt; 29.1.2 [#4252](https://github.com/chef/chef-server/pull/4252) ([lbakerchef](https://github.com/lbakerchef)) <!-- 15.10.133 -->
 - CHEF-45477 Update to nodejs with patch for CVEs [#4264](https://github.com/chef/chef-server/pull/4264) ([vkarve-chef](https://github.com/vkarve-chef)) <!-- 15.10.132 -->
 - Updated the core/node package to core/node/24.22.2/20261029125821 in oc-id [#4261](https://github.com/chef/chef-server/pull/4261) ([jashaik](https://github.com/jashaik)) <!-- 15.10.131 -->
 - CHEF-37200: Upgrade Habitat OpenResty to 1.31.8.1 [#4257](https://github.com/chef/chef-server/pull/4257) ([lbakerchef](https://github.com/lbakerchef)) <!-- 15.10.130 -->
