@@ -36,7 +36,7 @@ GEM
   remote: https://rubygems.org/
   specs:
     abbrev (0.1.2)
-    addressable (2.9.0)
+    addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
     appbundler (0.13.4)
       mixlib-cli (>= 1.4, < 3.0)
@@ -255,7 +255,7 @@ GEM
     io-console (0.8.2)
     ipaddress (0.8.3)
     jmespath (1.6.2)
-    json (2.19.5)
+    json (2.21.2)
     knife (19.0.134)
       abbrev
       bcrypt_pbkdf (~> 1.1)
@@ -381,7 +381,7 @@ GEM
     pstore (0.1.4)
     public_suffix (6.0.2)
     racc (1.8.1)
-    rack (3.2.8)
+    rack (3.2.9)
     rackup (2.3.1)
       rack (>= 3)
     rainbow (3.1.1)
@@ -394,7 +394,7 @@ GEM
     reline (0.6.3)
       io-console (~> 0.5)
     retryable (3.0.5)
-    rexml (3.4.4)
+    rexml (3.4.7)
     rspec (3.12.0)
       rspec-core (~> 3.12.0)
       rspec-expectations (~> 3.12.0)
