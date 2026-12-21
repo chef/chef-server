@@ -48,7 +48,7 @@
 %% These functions are conditionally reachable depending on the OC_LICENSE_PATH macro value.
 %% When OC_LICENSE_PATH is 'cli' (default), the file-based path functions are not called,
 %% but they are needed when OC_LICENSE_PATH is set to a file path at build time.
--dialyzer({no_match, [get_license_info/2, make_license_payload/2]}).
+-dialyzer({no_match, [get_license_info/2, make_license_payload/2, check_license/2]}).
 -dialyzer({no_unused, [load_local_license/2, decode_json_payload/2]}).
 
 %%% ======================================
