@@ -26,43 +26,75 @@ get_trail_license_expired()->
 license_test()->
     meck:new(chef_sql, [non_strict]),
     meck:expect(chef_sql, select_rows, fun(_) -> not_found end),
-    application:start(chef_license),
-    file:write_file(?DEFAULT_FILE_PATH,get_commercial_license()),
-    refresh_license(),
-    timer:sleep(100),
-    {Result, _, _, _, _,_,_} = chef_license_worker:get_license(),
-    ?assertEqual(valid_license, Result),
-    os:cmd("rm -rf " ++ ?DEFAULT_FILE_PATH),
+    meck:new(file, [passthrough, unstick]),
+    OriginalPath = os:getenv("PATH"),
+    TempDir = filename:join(os:getenv("TMPDIR", "/tmp"),
+                            "chef-license-test-" ++ integer_to_list(erlang:unique_integer([positive]))),
+    Executable = filename:join(TempDir, "chef-automate"),
+    ok = file:make_dir(TempDir),
+    try
+        true = os:putenv("PATH", filename:join(TempDir, "missing") ++ ":" ++ TempDir),
+        set_license(get_commercial_license_expired()),
+        application:start(chef_license),
+        ?assertMatch({valid_license, _, _, _, _, _, _}, chef_license_worker:get_license()),
+        ?assertNot(meck:called(file, read_file, [?DEFAULT_FILE_PATH])),
 
-    file:write_file(?DEFAULT_FILE_PATH,get_commercial_license_expired()),
-    refresh_license(),
-    timer:sleep(100),
-    {Result1, _, _, _, _,_,_} = chef_license_worker:get_license(),
-    ?assertEqual(commercial_expired, Result1),
-    os:cmd("rm -rf " ++ ?DEFAULT_FILE_PATH),
+        create_automate(Executable),
+        refresh_license(),
+        ?assertMatch({commercial_expired, _, _, _, _, _, _}, chef_license_worker:get_license()),
 
-    file:write_file(?DEFAULT_FILE_PATH,get_commercial_grace_license()),
-    refresh_license(),
-    timer:sleep(100),
-    {Result2, _, _, _, _,_,_} = chef_license_worker:get_license(),
-    ?assertEqual(commercial_grace_period, Result2),
-    os:cmd("rm -rf " ++ ?DEFAULT_FILE_PATH),
+        ok = file:delete(Executable),
+        refresh_license(),
+        ?assertMatch({valid_license, undefined, undefined, undefined, undefined, undefined, undefined},
+                     chef_license_worker:get_license()),
 
-    file:write_file(?DEFAULT_FILE_PATH,get_trail_license()),
-    refresh_license(),
-    timer:sleep(100),
-    {Result3, _, _, _, _,_,_} = chef_license_worker:get_license(),
-    ?assertEqual(valid_license, Result3),
-    os:cmd("rm -rf " ++ ?DEFAULT_FILE_PATH),
+        create_automate(Executable),
+        refresh_license(),
+        ?assertMatch({commercial_expired, _, _, _, _, _, _}, chef_license_worker:get_license()),
 
-    file:write_file(?DEFAULT_FILE_PATH,get_trail_license_expired()),
-    refresh_license(),
-    timer:sleep(100),
-    {Result4,_, _, _, _ ,_,_} = chef_license_worker:get_license(),
-    ?assertEqual(trial_expired_expired, Result4),
-    os:cmd("rm -rf " ++ ?DEFAULT_FILE_PATH),
-    application:stop(chef_license),
-    meck:unload(chef_sql).
+        set_license(get_commercial_license()),
+        refresh_license(),
+        ?assertMatch({valid_license, _, _, _, _, _, _}, chef_license_worker:get_license()),
+
+        set_license(get_commercial_grace_license()),
+        refresh_license(),
+        ?assertMatch({commercial_grace_period, _, _, _, _, _, _}, chef_license_worker:get_license()),
+
+        set_license(get_trail_license()),
+        refresh_license(),
+        ?assertMatch({valid_license, _, _, _, _, _, _}, chef_license_worker:get_license()),
+
+        set_license(get_trail_license_expired()),
+        refresh_license(),
+        ?assertMatch({trial_expired_expired, _, _, _, _, _, _}, chef_license_worker:get_license()),
+
+        set_license_result({error, enoent}),
+        refresh_license(),
+        ?assertMatch({valid_license, _, _, [_ | _], _, <<>>, <<>>}, chef_license_worker:get_license())
+    after
+        application:stop(chef_license),
+        meck:unload(file),
+        meck:unload(chef_sql),
+        case OriginalPath of
+            false -> os:unsetenv("PATH");
+            _ -> os:putenv("PATH", OriginalPath)
+        end,
+        file:delete(Executable),
+        file:del_dir(TempDir)
+    end.
+
+create_automate(Path) ->
+    ok = file:write_file(Path, <<"#!/bin/sh\nexit 0\n">>),
+    ok = file:change_mode(Path, 8#700).
+
+set_license(License) ->
+    set_license_result({ok, License}).
+
+set_license_result(Result) ->
+    meck:expect(file, read_file,
+                fun(?DEFAULT_FILE_PATH) -> Result;
+                   (Path) -> meck:passthrough([Path])
+                end).
 
 refresh_license()->
     erlang:send(chef_license_worker, check_license).

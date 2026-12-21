@@ -220,7 +220,19 @@ make_license_payload(InstallTime, _Other) ->
 %%% =====================
 %%% Internal functions
 %%% =====================
-check_license(#state{install_time = InstallTime} = State,  ModeOrPath) ->
+check_license(State, cli) ->
+  case os:find_executable("chef-automate") of
+    false ->
+      State#state{license_cache=valid_license, license_type=undefined, grace_period=undefined,
+                  scanned_time=erlang:timestamp(), expiration_date=undefined, message=undefined,
+                  customer_name=undefined, license_id=undefined};
+    _ ->
+      check_license_info(State, cli)
+  end;
+check_license(State, Path) ->
+  check_license_info(State, Path).
+
+check_license_info(#state{install_time = InstallTime} = State, ModeOrPath) ->
   JsonStr = case try get_license_info(InstallTime, ModeOrPath)
                  catch
                    throw:Thrown -> Thrown;
