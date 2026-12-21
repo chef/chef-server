@@ -1,16 +1,17 @@
 # Chef Server Changelog
 <!-- usage documentation: http://expeditor-docs.es.chef.io/configuration/changelog/ -->
-<!-- latest_release 15.10.135 -->
-## [15.10.135](https://github.com/chef/chef-server/tree/15.10.135) (2026-12-21)
+<!-- latest_release 15.10.136 -->
+## [15.10.136](https://github.com/chef/chef-server/tree/15.10.136) (2026-12-21)
 
 #### Merged Pull Requests
-- CHEF-43587: Skip license checks without Automate CLI [#4269](https://github.com/chef/chef-server/pull/4269) ([jashaik](https://github.com/jashaik))
+- Fixing verify pipeline. [#4270](https://github.com/chef/chef-server/pull/4270) ([sreepuramsudheer](https://github.com/sreepuramsudheer))
 <!-- latest_release -->
 
 <!-- release_rollup since=15.10.125 -->
 ### Changes since 15.10.125 release
 
 #### Merged Pull Requests
+- Fixing verify pipeline. [#4270](https://github.com/chef/chef-server/pull/4270) ([sreepuramsudheer](https://github.com/sreepuramsudheer)) <!-- 15.10.136 -->
 - CHEF-43587: Skip license checks without Automate CLI [#4269](https://github.com/chef/chef-server/pull/4269) ([jashaik](https://github.com/jashaik)) <!-- 15.10.135 -->
 - Updating rack, addressable and activesupport gems. [#4267](https://github.com/chef/chef-server/pull/4267) ([sreepuramsudheer](https://github.com/sreepuramsudheer)) <!-- 15.10.134 -->
 - CHEF-37251: Update Erlang/OTP 26.2.5.21 -&gt; 29.1.2 [#4252](https://github.com/chef/chef-server/pull/4252) ([lbakerchef](https://github.com/lbakerchef)) <!-- 15.10.133 -->
