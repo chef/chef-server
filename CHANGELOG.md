@@ -1,30 +1,28 @@
 # Chef Server Changelog
 <!-- usage documentation: http://expeditor-docs.es.chef.io/configuration/changelog/ -->
-<!-- latest_release 15.10.136 -->
-## [15.10.136](https://github.com/chef/chef-server/tree/15.10.136) (2026-12-21)
-
-#### Merged Pull Requests
-- Fixing verify pipeline. [#4270](https://github.com/chef/chef-server/pull/4270) ([sreepuramsudheer](https://github.com/sreepuramsudheer))
+<!-- latest_release -->
 <!-- latest_release -->
 
-<!-- release_rollup since=15.10.125 -->
-### Changes since 15.10.125 release
-
-#### Merged Pull Requests
-- Fixing verify pipeline. [#4270](https://github.com/chef/chef-server/pull/4270) ([sreepuramsudheer](https://github.com/sreepuramsudheer)) <!-- 15.10.136 -->
-- CHEF-43587: Skip license checks without Automate CLI [#4269](https://github.com/chef/chef-server/pull/4269) ([jashaik](https://github.com/jashaik)) <!-- 15.10.135 -->
-- Updating rack, addressable and activesupport gems. [#4267](https://github.com/chef/chef-server/pull/4267) ([sreepuramsudheer](https://github.com/sreepuramsudheer)) <!-- 15.10.134 -->
-- CHEF-37251: Update Erlang/OTP 26.2.5.21 -&gt; 29.1.2 [#4252](https://github.com/chef/chef-server/pull/4252) ([lbakerchef](https://github.com/lbakerchef)) <!-- 15.10.133 -->
-- CHEF-45477 Update to nodejs with patch for CVEs [#4264](https://github.com/chef/chef-server/pull/4264) ([vkarve-chef](https://github.com/vkarve-chef)) <!-- 15.10.132 -->
-- Updated the core/node package to core/node/24.22.2/20261029125821 in oc-id [#4261](https://github.com/chef/chef-server/pull/4261) ([jashaik](https://github.com/jashaik)) <!-- 15.10.131 -->
-- CHEF-37200: Upgrade Habitat OpenResty to 1.31.8.1 [#4257](https://github.com/chef/chef-server/pull/4257) ([lbakerchef](https://github.com/lbakerchef)) <!-- 15.10.130 -->
-- Updated websocket-driver to 0.8.2. [#4255](https://github.com/chef/chef-server/pull/4255) ([sreepuramsudheer](https://github.com/sreepuramsudheer)) <!-- 15.10.129 -->
-- CHEF-39788 - Update oc-id Rails to 7.2.3.2 [#4253](https://github.com/chef/chef-server/pull/4253) ([lbakerchef](https://github.com/lbakerchef)) <!-- 15.10.128 -->
-- CHEF-37962 - Add faraday &gt;= 2.14.3 floor to chef-server-ctl and oc-id Gemfiles [#4239](https://github.com/chef/chef-server/pull/4239) ([lbakerchef](https://github.com/lbakerchef)) <!-- 15.10.127 -->
-- Add deprecation message to all docs pages [#4238](https://github.com/chef/chef-server/pull/4238) ([IanMadd](https://github.com/IanMadd)) <!-- 15.10.126 -->
+<!-- release_rollup -->
 <!-- release_rollup -->
 
 <!-- latest_stable_release -->
+## [15.10.136](https://github.com/chef/chef-server/tree/15.10.136) (2026-12-21)
+
+#### Merged Pull Requests
+- Add deprecation message to all docs pages [#4238](https://github.com/chef/chef-server/pull/4238) ([IanMadd](https://github.com/IanMadd))
+- CHEF-37962 - Add faraday &gt;= 2.14.3 floor to chef-server-ctl and oc-id Gemfiles [#4239](https://github.com/chef/chef-server/pull/4239) ([lbakerchef](https://github.com/lbakerchef))
+- CHEF-39788 - Update oc-id Rails to 7.2.3.2 [#4253](https://github.com/chef/chef-server/pull/4253) ([lbakerchef](https://github.com/lbakerchef))
+- Updated websocket-driver to 0.8.2. [#4255](https://github.com/chef/chef-server/pull/4255) ([sreepuramsudheer](https://github.com/sreepuramsudheer))
+- CHEF-37200: Upgrade Habitat OpenResty to 1.31.8.1 [#4257](https://github.com/chef/chef-server/pull/4257) ([lbakerchef](https://github.com/lbakerchef))
+- Updated the core/node package to core/node/24.22.2/20261029125821 in oc-id [#4261](https://github.com/chef/chef-server/pull/4261) ([jashaik](https://github.com/jashaik))
+- CHEF-45477 Update to nodejs with patch for CVEs [#4264](https://github.com/chef/chef-server/pull/4264) ([vkarve-chef](https://github.com/vkarve-chef))
+- CHEF-37251: Update Erlang/OTP 26.2.5.21 -&gt; 29.1.2 [#4252](https://github.com/chef/chef-server/pull/4252) ([lbakerchef](https://github.com/lbakerchef))
+- Updating rack, addressable and activesupport gems. [#4267](https://github.com/chef/chef-server/pull/4267) ([sreepuramsudheer](https://github.com/sreepuramsudheer))
+- CHEF-43587: Skip license checks without Automate CLI [#4269](https://github.com/chef/chef-server/pull/4269) ([jashaik](https://github.com/jashaik))
+- Fixing verify pipeline. [#4270](https://github.com/chef/chef-server/pull/4270) ([sreepuramsudheer](https://github.com/sreepuramsudheer))
+<!-- latest_stable_release -->
+
 ## [15.10.125](https://github.com/chef/chef-server/tree/15.10.125) (2026-08-27)
 
 #### Merged Pull Requests
@@ -39,7 +37,6 @@
 - Updated NOTICE.TXT. [#4234](https://github.com/chef/chef-server/pull/4234) ([sreepuramsudheer](https://github.com/sreepuramsudheer))
 - Shahid/openresty 1.31.1 hab [#4236](https://github.com/chef/chef-server/pull/4236) ([jashaik](https://github.com/jashaik))
 - Omnibus sync. [#4237](https://github.com/chef/chef-server/pull/4237) ([sreepuramsudheer](https://github.com/sreepuramsudheer))
-<!-- latest_stable_release -->
 
 ## [15.10.114](https://github.com/chef/chef-server/tree/15.10.114) (2026-06-25)
 
