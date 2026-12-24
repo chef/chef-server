@@ -1,7 +1,7 @@
 HAB_REFRESH_CHANNEL="LTS-2024"
 pkg_name=openresty-noroot
 pkg_origin=chef
-pkg_version=1.31.8.1
+pkg_version=1.31.9.1
 pkg_description="Scalable Web Platform by Extending NGINX with Lua"
 pkg_maintainer="The Chef Server Maintainers <support@chef.io>"
 pkg_license=('BSD-2-Clause')
@@ -9,7 +9,7 @@ pkg_source=https://openresty.org/download/openresty-${pkg_version}.tar.gz
 pkg_dirname=openresty-${pkg_version}
 pkg_filename=openresty-${pkg_version}.tar.gz
 pkg_upstream_url=http://openresty.org/
-pkg_shasum=b569c63b420f80a4ac8466f2deffe73ed93ab760026532e039c3658409a997f4
+pkg_shasum=71d49935bdc186dafc1f4b0a8ba44dba1bf4abc8ca52d4621f2039ec8fdcc95f
 pkg_deps=(
   core/bzip2
   core/coreutils
